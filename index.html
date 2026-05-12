@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anwika Gheyi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink-100: #FBEAF0;
+    --pink-200: #F4C0D1;
+    --pink-300: #ED93B1;
+    --pink-400: #D4537E;
+    --pink-500: #993556;
+    --pink-600: #72243E;
+    --dark: #1a0d12;
+    --dark2: #2e1520;
+    --text: #f5e8ef;
+    --text-muted: #c9a0b4;
+    --card-bg: rgba(255,255,255,0.04);
+    --card-border: rgba(212,83,126,0.18);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background-color: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ── NOISE OVERLAY ─────────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── GLOW ORBS ─────────────────────────────────── */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb-1 { width: 500px; height: 500px; background: rgba(212,83,126,0.12); top: -100px; right: -100px; }
+  .orb-2 { width: 400px; height: 400px; background: rgba(153,53,86,0.08); bottom: 10%; left: -120px; }
+
+  /* ── NAV ───────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 5vw;
+    background: rgba(26,13,18,0.7);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--pink-300);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--pink-300); }
+
+  /* ── SECTIONS ──────────────────────────────────── */
+  section {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 5vw;
+  }
+
+  /* ── HERO ──────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 100px;
+    max-width: 100%;
+    padding-left: 10vw;
+    padding-right: 5vw;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--pink-400);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--pink-400);
+  }
+
+  h1.hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  h1.hero-name em {
+    color: var(--pink-300);
+    font-style: italic;
+  }
+
+  .hero-tagline {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--text-muted);
+    max-width: 520px;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 3rem;
+  }
+
+  .pill {
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    font-weight: 400;
+    border: 1px solid var(--card-border);
+    color: var(--pink-200);
+    background: rgba(212,83,126,0.08);
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    background: var(--pink-400);
+    color: #fff;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--pink-500); transform: translateY(-1px); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    background: transparent;
+    color: var(--pink-300);
+    border: 1px solid var(--pink-400);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 400;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-outline:hover { background: rgba(212,83,126,0.1); transform: translateY(-1px); }
+
+  /* ── SCROLL INDICATOR ──────────────────────────── */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 10vw;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: bob 2s ease-in-out infinite;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+
+  .scroll-line {
+    width: 1px; height: 36px;
+    background: linear-gradient(to bottom, var(--pink-400), transparent);
+  }
+
+  /* ── SECTION HEADERS ───────────────────────────── */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    padding-top: 7rem;
+  }
+
+  .section-number {
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    color: var(--pink-400);
+    font-style: italic;
+  }
+
+  h2.section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--card-border);
+    margin-left: 1rem;
+  }
+
+  /* ── ABOUT ─────────────────────────────────────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    font-weight: 300;
+    font-size: 1.05rem;
+    margin-bottom: 1.25rem;
+    line-height: 1.85;
+  }
+
+  .about-text p strong {
+    color: var(--pink-300);
+    font-weight: 500;
+  }
+
+  .about-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    padding: 1.5rem;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    background: var(--card-bg);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .stat-card:hover {
+    border-color: rgba(212,83,126,0.4);
+    background: rgba(212,83,126,0.06);
+  }
+
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    color: var(--pink-300);
+    line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── EXPERIENCE ────────────────────────────────── */
+  .timeline {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--pink-400), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2.875rem;
+    top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--pink-400);
+    border: 2px solid var(--dark);
+    box-shadow: 0 0 0 3px rgba(212,83,126,0.2);
+  }
+
+  .timeline-date {
+    font-size: 0.75rem;
+    color: var(--pink-400);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+
+  .timeline-role {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-org {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 0.85rem;
+    font-weight: 300;
+  }
+
+  .timeline-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .timeline-bullets li {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    padding-left: 1.1rem;
+    position: relative;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .timeline-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--pink-400);
+    font-size: 0.8rem;
+  }
+
+  /* ── PROJECTS ──────────────────────────────────── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    padding: 1.75rem;
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    background: var(--card-bg);
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    cursor: default;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.2s, background 0.2s;
+  }
+
+  .project-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .project-card:hover {
+    border-color: rgba(212,83,126,0.4);
+    background: rgba(212,83,126,0.06);
+    transform: translateY(-3px);
+  }
+
+  .project-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: rgba(212,83,126,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-name {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+  }
+
+  .project-desc {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.75;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--pink-300);
+    background: rgba(212,83,126,0.1);
+    border: 1px solid rgba(212,83,126,0.2);
+  }
+
+  /* ── SKILLS ────────────────────────────────────── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .skill-group {
+    padding: 1.5rem;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    background: var(--card-bg);
+  }
+
+  .skill-group-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pink-400);
+    margin-bottom: 1rem;
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .skill-chip {
+    padding: 0.25rem 0.7rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .skill-chip:hover {
+    color: var(--pink-200);
+    border-color: rgba(212,83,126,0.35);
+  }
+
+  /* ── CONTACT ───────────────────────────────────── */
+  #contact {
+    padding-bottom: 8rem;
+  }
+
+  .contact-box {
+    padding: 3.5rem;
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    background: rgba(212,83,126,0.04);
+    text-align: center;
+  }
+
+  .contact-box h3 {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-box p {
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: 420px;
+    margin: 0 auto 2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* ── FOOTER ────────────────────────────────────── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--card-border);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 300;
+  }
+
+  /* ── ANIMATIONS ────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow  { animation: fadeUp 0.7s ease 0.1s both; }
+  h1.hero-name   { animation: fadeUp 0.7s ease 0.25s both; }
+  .hero-tagline  { animation: fadeUp 0.7s ease 0.4s both; }
+  .hero-pills    { animation: fadeUp 0.7s ease 0.5s both; }
+  .hero-cta      { animation: fadeUp 0.7s ease 0.6s both; }
+  .scroll-hint   { animation: fadeUp 0.7s ease 0.8s both; }
+
+  /* ── MOBILE ────────────────────────────────────── */
+  @media (max-width: 700px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    nav { padding: 1rem 4vw; }
+    .nav-links { gap: 1.25rem; }
+    #hero { padding-left: 6vw; }
+    .scroll-hint { left: 6vw; }
+    .contact-box { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">AG</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="max-width:none;">
+  <p class="hero-eyebrow">Computer Science &amp; Physics · Purdue University</p>
+  <h1 class="hero-name">Anwika<br /><em>Gheyi</em></h1>
+  <p class="hero-tagline">Building AI systems that turn messy, large-scale data into decisions that actually matter. Focused on machine learning, cybersecurity, and intelligent automation.</p>
+  <div class="hero-pills">
+    <span class="pill">AI &amp; Machine Learning</span>
+    <span class="pill">Cybersecurity</span>
+    <span class="pill">Data Pipelines</span>
+    <span class="pill">Computer Vision</span>
+    <span class="pill">Genomics AI</span>
+    <span class="pill">AI Minor (in progress)</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Get in touch ↓</a>
+    <a href="https://www.linkedin.com/in/anwika-gheyi-963228288" target="_blank" class="btn-outline">LinkedIn ↗</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a sophomore at <strong>Purdue University</strong> pursuing a double major in Computer Science and Physics, with an AI minor on the way. My work sits at the intersection of intelligent automation, large-scale data, and real-world impact.</p>
+      <p>From training models on genomic datasets at the <strong>San Diego Supercomputer Center</strong> to building autonomous AI pipelines for iGEM at Caltech, I love systems that eliminate bottlenecks and surface signal from noise.</p>
+      <p>My current focus is <strong>cybersecurity within CS</strong> — I'm drawn to the challenge of building intelligent systems that are not only powerful but resilient, trustworthy, and secure.</p>
+      <p>When I'm not coding, you'll find me mentoring refurbished computers into new hands at Computers 2 Kids, competing in robotics, or hunting down the perfect café in West Lafayette.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-number">4+</div>
+        <div class="stat-label">Research positions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Major institutions — Purdue, Caltech/iGEM, SDSC</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2019</div>
+        <div class="stat-label">Started in tech with Computers 2 Kids</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">CS + Physics + AI</div>
+        <div class="stat-label">Triple-threat academic track</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-date">Jan 2026 – Present</p>
+      <h3 class="timeline-role">AI Research Assistant</h3>
+      <p class="timeline-org">Purdue University — West Lafayette, IN</p>
+      <ul class="timeline-bullets">
+        <li>Designed automated data collection systems to process large volumes of experimental measurements, surfacing patterns weeks faster than manual methods.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-date">Jun – Aug 2024</p>
+      <h3 class="timeline-role">AI &amp; Data Research Assistant</h3>
+      <p class="timeline-org">iGEM / Caltech</p>
+      <ul class="timeline-bullets">
+        <li>Built an AI system that pulled data from multiple scientific databases, processed it, and generated structured reports — replacing a previously manual workflow entirely.</li>
+        <li>Trained a pattern-recognition model to scan large datasets and flag the most relevant results, freeing the team to focus on decisions rather than data wrangling.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-date">Jun – Aug 2024</p>
+      <h3 class="timeline-role">Machine Learning Researcher</h3>
+      <p class="timeline-org">San Diego Supercomputer Center — San Diego, CA</p>
+      <ul class="timeline-bullets">
+        <li>Applied AI to large genomic datasets to automatically identify genetic markers linked to brain cancer.</li>
+        <li>Built and validated classification models that improved tumor subtyping accuracy at scale.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-date">Jun – Aug 2023</p>
+      <h3 class="timeline-role">Machine Learning Research Intern</h3>
+      <p class="timeline-org">San Diego Supercomputer Center — San Diego, CA</p>
+      <ul class="timeline-bullets">
+        <li>Developed automated models to identify key genetic markers linked to hypertension in complex genomic datasets, cutting analysis time from weeks to hours.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-date">2021 – 2024</p>
+      <h3 class="timeline-role">Hardware Integration Specialist</h3>
+      <p class="timeline-org">Computers 2 Kids — San Diego, CA</p>
+      <ul class="timeline-bullets">
+        <li>Diagnosed and resolved hardware and software issues across hundreds of donated computers; coordinated distribution of refurbished devices to underserved students.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-icon" style="font-size:0.75rem;font-weight:500;color:var(--pink-300);letter-spacing:0.05em;">AI</div>
+      <h3 class="project-name">Automated Data Intelligence Pipeline</h3>
+      <p class="project-desc">An autonomous AI system that pulls data from multiple sources, detects anomalies, generates plain-English summary reports, and monitors live data streams — no technical knowledge required to operate.</p>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">OpenAI API</span>
+        <span class="tag">Firebase</span>
+        <span class="tag">Pandas</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon" style="font-size:0.75rem;font-weight:500;color:var(--pink-300);letter-spacing:0.05em;">APP</div>
+      <h3 class="project-name">Purdue Study Space Locator</h3>
+      <p class="project-desc">An Android app monitoring real-time availability of 20+ campus study locations by processing live network data into an easy-to-read dashboard.</p>
+      <div class="project-tags">
+        <span class="tag">Firebase</span>
+        <span class="tag">Java</span>
+        <span class="tag">Android Studio</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon" style="font-size:0.75rem;font-weight:500;color:var(--pink-300);letter-spacing:0.05em;">CV</div>
+      <h3 class="project-name">Real-Time Safety Compliance Monitor</h3>
+      <p class="project-desc">An automated monitoring system that detects safety compliance in real time using computer vision and triggers instant alerts — eliminating manual inspection in high-traffic environments.</p>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Computer Vision</span>
+        <span class="tag">TensorFlow</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <p class="skill-group-title">Languages</p>
+      <div class="skill-list">
+        <span class="skill-chip">Python</span>
+        <span class="skill-chip">Java</span>
+        <span class="skill-chip">C/C++</span>
+        <span class="skill-chip">JavaScript</span>
+        <span class="skill-chip">HTML/CSS</span>
+        <span class="skill-chip">R</span>
+        <span class="skill-chip">MATLAB</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">AI &amp; Automation</p>
+      <div class="skill-list">
+        <span class="skill-chip">Intelligent Agents</span>
+        <span class="skill-chip">Automated Reporting</span>
+        <span class="skill-chip">Pattern Recognition</span>
+        <span class="skill-chip">Predictive Modeling</span>
+        <span class="skill-chip">Anomaly Detection</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Data &amp; Analysis</p>
+      <div class="skill-list">
+        <span class="skill-chip">Large-Scale Processing</span>
+        <span class="skill-chip">Statistical Analysis</span>
+        <span class="skill-chip">Data Visualization</span>
+        <span class="skill-chip">Pipeline Design</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Frameworks &amp; Tools</p>
+      <div class="skill-list">
+        <span class="skill-chip">TensorFlow</span>
+        <span class="skill-chip">Firebase</span>
+        <span class="skill-chip">Android Studio</span>
+        <span class="skill-chip">Weka</span>
+        <span class="skill-chip">Git</span>
+        <span class="skill-chip">OpenAI API</span>
+        <span class="skill-chip">Pandas</span>
+        <span class="skill-chip">scikit-learn</span>
+        <span class="skill-chip">NumPy</span>
+        <span class="skill-chip">Matplotlib</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Physics &amp; Simulation</p>
+      <div class="skill-list">
+        <span class="skill-chip">Computational Modeling</span>
+        <span class="skill-chip">Quantitative Analysis</span>
+        <span class="skill-chip">Experimental Data Processing</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Collaboration</p>
+      <div class="skill-list">
+        <span class="skill-chip">Cross-functional Research</span>
+        <span class="skill-chip">iGEM Competition</span>
+        <span class="skill-chip">FRC Robotics</span>
+        <span class="skill-chip">Stakeholder Reporting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-number">05</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-box">
+    <h3>Let's build something together.</h3>
+    <p>Whether it's research, internships, or just a good conversation about AI and cybersecurity — I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/anwika-gheyi-963228288" target="_blank" class="btn-primary">LinkedIn ↗</a>
+      <a href="mailto:sd.gheyi@gmail.com" class="btn-outline">sd.gheyi@gmail.com</a>
+      <a href="tel:8588478676" class="btn-outline">(858) 847-8676</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Anwika Gheyi · Built with love (and a lot of pink)</p>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.timeline-item, .project-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
